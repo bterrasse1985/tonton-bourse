@@ -76,7 +76,16 @@ jobs:
               manage.textContent = 'Gestion des cookies';
               manage.style.cssText = 'position:fixed;bottom:8px;right:8px;z-index:99998;background:#172033;color:white;border:1px solid white;border-radius:4px;padding:6px 9px;cursor:pointer;font:12px Arial,sans-serif';
               manage.addEventListener('click', function () {
+                window['ga-disable-' + id] = true;
                 localStorage.removeItem(key);
+                document.cookie.split(';').forEach(function (item) {
+                  const name = item.split('=')[0].trim();
+                  if (name === '_ga' || name.indexOf('_ga_') === 0) {
+                    ['/', '/tonton-bourse', '/tonton-bourse/'].forEach(function (path) {
+                      document.cookie = name + '=; Max-Age=0; path=' + path + '; SameSite=Lax';
+                    });
+                  }
+                });
                 location.reload();
               });
               document.body.appendChild(manage);
