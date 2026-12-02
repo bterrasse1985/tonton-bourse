@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battez Tonton — le jeu de market timing — Tonton Bourse</title>
+  <meta name="description" content="Deux années secrètes de vraie Bourse de Paris, un seul bouton. Battez Tonton, qui achète et ne vend jamais.">
+  <meta name="theme-color" content="#fff1e5">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:site_name" content="Tonton Bourse">
+  <meta property="og:title" content="Battez Tonton — le jeu de market timing — Tonton Bourse">
+  <meta property="og:description" content="Deux années secrètes de vraie Bourse de Paris, un seul bouton. Battez Tonton, qui achète et ne vend jamais.">
+  <meta property="og:image" content="https://tontonbourse.fr/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>window.SITE_NOM = 'Tonton Bourse'; window.SITE_URL = 'https://tontonbourse.fr/';</script>
+</head>
+<body>
+<div class="page">
+  <div class="barre-haut"><span id="date-jour"></span><span>Édition France</span></div>
+  <header class="manchette">
+    <a class="titre-journal" href="index.html"><span>Tonton Bourse</span></a>
+    <p class="devise">Le quotidien de ceux qui veulent survivre aux krachs</p>
+  </header>
+  <div class="filets"></div>
+  <nav class="menu" aria-label="Rubriques">
+    <a href="index.html">À la une</a>
+    <a href="crise-1929.html">1929</a>
+    <a href="crise-weimar.html">Weimar</a>
+    <a href="crise-chocs-petroliers.html">Chocs pétroliers</a>
+    <a href="crise-bulle-internet.html">Bulle Internet</a>
+    <a href="crise-2008.html">2008</a>
+    <a href="crise-covid.html">Covid</a>
+    <a href="portefeuille-live.html">Marchés live</a>
+    <a href="jeu-tonton.html" aria-current="page">Battez Tonton</a>
+  </nav>
+  <div class="marches" id="marches" aria-label="Marchés"></div>
+
+  <div class="pub pub-banniere" data-emplacement="haut"></div>
+
+  <div class="grille">
+    <main>
+      <p class="surtitre">Jeu</p>
+      <h1>Battez Tonton</h1>
+      <p class="chapo">10 000 €, une période secrète de vraie Bourse de Paris, un seul bouton. Tonton achète le premier jour, enfile ses charentaises et ne vend jamais. Pouvez-vous faire mieux ?</p>
+      <div id="defi-recu" class="defi-recu cache"></div>
+      <div id="jeu-tonton"></div>
+      <h2>Les règles</h2>
+      <ul>
+        <li><b>Partie libre</b> : une période tirée au hasard à chaque partie.</li>
+        <li><b>Défi du jour</b> : la même période pour tous les joueurs ce jour-là. Partagez votre ticket et comparez avec vos amis (attention : la date est celle de votre appareil, et il faut choisir le même placement).</li>
+        <li><b>Tour de France</b> : dix étapes, votre cagnotte passe d'une étape à l'autre. Battez Tonton au classement général pour décrocher le maillot jaune.</li>
+        <li>Quand vous vendez, votre argent rapporte le taux du Livret A. Le CAC 40 étant publié hors dividendes, on lui ajoute environ 3 % par an. Pas de frais, pas d'impôts.</li>
+        <li><b>Tampons</b> : Tonton gagne · Match nul (±2 %) · Coup de bol (vous gagnez, mais des pigeons au hasard aussi) · Coup de maître (vous battez 90 % des pigeons) · Sagesse de Tonton (vous n'avez touché à rien).</li>
+      </ul>
+      <div class="partage" data-auto data-texte="Battez Tonton si vous pouvez ! — Tonton Bourse"></div>
+    </main>
+    <aside>
+      <p class="titre-section" style="margin-top:0">Les plus lus</p>
+      <ol class="plus-lus">
+        <li><a href="crise-1929.html">1929 : comment le crédit a ruiné les spéculateurs</a></li>
+        <li><a href="crise-weimar.html">Weimar : quand ne rien faire était la pire stratégie</a></li>
+        <li><a href="crise-2008.html">2008 : la meilleure séance du CAC 40 en pleine panique</a></li>
+        <li><a href="crise-covid.html">Covid : le krach le plus rapide de l'histoire</a></li>
+        <li><a href="portefeuille-live.html">Votre épargne passerait-elle le crash-test ?</a></li>
+      </ol>
+      <div class="pub pub-carre" data-emplacement="colonne"></div>
+      <p class="titre-section">La citation du jour</p>
+      <blockquote class="citation" id="citation-jour"></blockquote>
+      <p class="titre-section">Le jeu</p>
+      <p><a href="jeu-tonton.html"><b>Battez Tonton</b></a> — Deux années secrètes de Bourse de Paris, un seul bouton. Tonton ne vend jamais. Et vous ?</p>
+    </aside>
+  </div>
+</div>
+
+<footer class="pied">
+  <div class="interieur">
+    <div class="nom-pied">Tonton Bourse</div>
+    <div class="liens">
+        <a href="qui-sommes-nous.html">Qui sommes-nous ?</a>
+        <a href="contact.html">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité et cookies</a>
+        <a href="avertissement.html">Avertissement</a>
+        <a href="plan-du-site.html">Plan du site</a>
+    </div>
+    <p>Site pédagogique sur l'histoire des crises financières. Les jeux et contenus ne constituent pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.</p>
+    <p>© 2026 Tonton Bourse</p>
+  </div>
+</footer>
+<script src="donnees/live.js" onerror="void 0"></script>
+<script src="assets/js/commun.js"></script>
+<script src="donnees/cac40.js"></script>
+<script src="donnees/airliquide.js"></script>
+<script src="donnees/totalenergies.js"></script>
+<script src="donnees/loreal.js"></script>
+<script src="donnees/lvmh.js"></script>
+<script src="donnees/sanofi.js"></script>
+<script src="donnees/or.js"></script>
+<script src="assets/js/jeu-tonton.js"></script>
+</body>
+</html>

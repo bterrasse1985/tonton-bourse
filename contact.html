@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Tonton Bourse</title>
+  <meta name="description" content="Contact — Tonton Bourse, le site pédagogique sur les crises financières.">
+  <meta name="theme-color" content="#fff1e5">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:site_name" content="Tonton Bourse">
+  <meta property="og:title" content="Contact — Tonton Bourse">
+  <meta property="og:description" content="Contact — Tonton Bourse, le site pédagogique sur les crises financières.">
+  <meta property="og:image" content="https://tontonbourse.fr/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>window.SITE_NOM = 'Tonton Bourse'; window.SITE_URL = 'https://tontonbourse.fr/';</script>
+</head>
+<body>
+<div class="page">
+  <div class="barre-haut"><span id="date-jour"></span><span>Édition France</span></div>
+  <header class="manchette">
+    <a class="titre-journal" href="index.html"><span>Tonton Bourse</span></a>
+    <p class="devise">Le quotidien de ceux qui veulent survivre aux krachs</p>
+  </header>
+  <div class="filets"></div>
+  <nav class="menu" aria-label="Rubriques">
+    <a href="index.html">À la une</a>
+    <a href="crise-1929.html">1929</a>
+    <a href="crise-weimar.html">Weimar</a>
+    <a href="crise-chocs-petroliers.html">Chocs pétroliers</a>
+    <a href="crise-bulle-internet.html">Bulle Internet</a>
+    <a href="crise-2008.html">2008</a>
+    <a href="crise-covid.html">Covid</a>
+    <a href="portefeuille-live.html">Marchés live</a>
+    <a href="jeu-tonton.html">Battez Tonton</a>
+  </nav>
+  <div class="marches" id="marches" aria-label="Marchés"></div>
+
+  <div class="pub pub-banniere" data-emplacement="haut"></div>
+
+  <div class="grille">
+    <main>
+      <h1>Contact</h1>
+      <p>Une question, une erreur à signaler, une proposition de partenariat ou de publicité ? Écrivez-nous.</p>
+      <p>Adresse électronique : <span class="rouge">[À COMPLÉTER]</span> (par exemple contact@tontonbourse.fr)</p>
+      <form class="contact" id="form-contact">
+        <label for="c-nom">Votre nom</label><input id="c-nom" required>
+        <label for="c-objet">Objet</label>
+        <select id="c-objet"><option>Question</option><option>Signaler une erreur</option><option>Publicité / partenariat</option><option>Presse</option><option>Autre</option></select>
+        <label for="c-msg">Message</label><textarea id="c-msg" required></textarea>
+        <p><button class="btn btn-marine" type="submit">Envoyer</button></p>
+        <p class="petit">Le formulaire ouvre votre messagerie : aucune donnée n'est enregistrée sur le site.</p>
+      </form>
+      <script>
+        document.getElementById("form-contact").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var a = "contact@tontonbourse.fr"; // À REMPLACER par votre adresse
+          var s = "[Tonton Bourse] " + document.getElementById("c-objet").value;
+          var b = document.getElementById("c-msg").value + "\n\n— " + document.getElementById("c-nom").value;
+          location.href = "mailto:" + a + "?subject=" + encodeURIComponent(s) + "&body=" + encodeURIComponent(b);
+        });
+      </script>
+      <div class="partage" data-auto data-texte="Contact — Tonton Bourse"></div>
+    </main>
+    <aside>
+      <p class="titre-section" style="margin-top:0">Les plus lus</p>
+      <ol class="plus-lus">
+        <li><a href="crise-1929.html">1929 : comment le crédit a ruiné les spéculateurs</a></li>
+        <li><a href="crise-weimar.html">Weimar : quand ne rien faire était la pire stratégie</a></li>
+        <li><a href="crise-2008.html">2008 : la meilleure séance du CAC 40 en pleine panique</a></li>
+        <li><a href="crise-covid.html">Covid : le krach le plus rapide de l'histoire</a></li>
+        <li><a href="portefeuille-live.html">Votre épargne passerait-elle le crash-test ?</a></li>
+      </ol>
+      <div class="pub pub-carre" data-emplacement="colonne"></div>
+      <p class="titre-section">La citation du jour</p>
+      <blockquote class="citation" id="citation-jour"></blockquote>
+      <p class="titre-section">Le jeu</p>
+      <p><a href="jeu-tonton.html"><b>Battez Tonton</b></a> — Deux années secrètes de Bourse de Paris, un seul bouton. Tonton ne vend jamais. Et vous ?</p>
+    </aside>
+  </div>
+</div>
+
+<footer class="pied">
+  <div class="interieur">
+    <div class="nom-pied">Tonton Bourse</div>
+    <div class="liens">
+        <a href="qui-sommes-nous.html">Qui sommes-nous ?</a>
+        <a href="contact.html">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité et cookies</a>
+        <a href="avertissement.html">Avertissement</a>
+        <a href="plan-du-site.html">Plan du site</a>
+    </div>
+    <p>Site pédagogique sur l'histoire des crises financières. Les jeux et contenus ne constituent pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.</p>
+    <p>© 2026 Tonton Bourse</p>
+  </div>
+</footer>
+<script src="donnees/live.js" onerror="void 0"></script>
+<script src="assets/js/commun.js"></script>
+
+</body>
+</html>

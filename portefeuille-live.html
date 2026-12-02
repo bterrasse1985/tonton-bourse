@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portefeuille live et crash-test — Tonton Bourse</title>
+  <meta name="description" content="Portefeuille fictif avec les cours actuels et crash-test face aux grandes crises historiques.">
+  <meta name="theme-color" content="#fff1e5">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:site_name" content="Tonton Bourse">
+  <meta property="og:title" content="Portefeuille live et crash-test — Tonton Bourse">
+  <meta property="og:description" content="Portefeuille fictif avec les cours actuels et crash-test face aux grandes crises historiques.">
+  <meta property="og:image" content="https://tontonbourse.fr/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>window.SITE_NOM = 'Tonton Bourse'; window.SITE_URL = 'https://tontonbourse.fr/';</script>
+</head>
+<body>
+<div class="page">
+  <div class="barre-haut"><span id="date-jour"></span><span>Édition France</span></div>
+  <header class="manchette">
+    <a class="titre-journal" href="index.html"><span>Tonton Bourse</span></a>
+    <p class="devise">Le quotidien de ceux qui veulent survivre aux krachs</p>
+  </header>
+  <div class="filets"></div>
+  <nav class="menu" aria-label="Rubriques">
+    <a href="index.html">À la une</a>
+    <a href="crise-1929.html">1929</a>
+    <a href="crise-weimar.html">Weimar</a>
+    <a href="crise-chocs-petroliers.html">Chocs pétroliers</a>
+    <a href="crise-bulle-internet.html">Bulle Internet</a>
+    <a href="crise-2008.html">2008</a>
+    <a href="crise-covid.html">Covid</a>
+    <a href="portefeuille-live.html" aria-current="page">Marchés live</a>
+    <a href="jeu-tonton.html">Battez Tonton</a>
+  </nav>
+  <div class="marches" id="marches" aria-label="Marchés"></div>
+
+  <div class="pub pub-banniere" data-emplacement="haut"></div>
+
+  <div class="grille">
+    <main>
+      <p class="surtitre">Se préparer à la prochaine crise</p>
+      <h1>Portefeuille live et crash-test</h1>
+      <p class="chapo">Composez un portefeuille fictif de 100 000 € avec les cours actuels, suivez-le jour après jour face à Tonton, et découvrez ce qu'il deviendrait si une grande crise du passé recommençait demain.</p>
+      <div id="defi-recu" class="defi-recu cache"></div>
+      <div id="live"></div>
+      <h2>Se préparer, concrètement</h2>
+      <p>Les crises passées ne disent pas quand viendra la prochaine, mais elles montrent ce qui aide à la traverser :</p>
+      <ul>
+        <li><b>Une épargne de précaution</b> disponible, pour ne jamais être obligé de vendre au plus bas.</li>
+        <li><b>Pas de crédit pour investir en Bourse</b> : c'est l'effet de levier qui a ruiné les spéculateurs de 1929.</li>
+        <li><b>Un horizon long</b> pour l'argent placé en actions : plusieurs années, parfois plus de dix, ont été nécessaires pour se remettre.</li>
+        <li><b>De la diversification</b> : actions de plusieurs pays et secteurs, épargne sûre, éventuellement un peu d'or. Krach et inflation n'appellent pas les mêmes protections.</li>
+        <li><b>Une règle écrite à l'avance</b> (par exemple rééquilibrer une fois par an) plutôt que des décisions prises dans la panique.</li>
+      </ul>
+      <p class="petit">Ce portefeuille est entièrement fictif et enregistré uniquement dans votre navigateur. Il ne constitue pas un conseil en investissement.</p>
+      <div class="partage" data-auto data-texte="Votre épargne survivrait-elle à la prochaine crise ? — Tonton Bourse"></div>
+    </main>
+    <aside>
+      <p class="titre-section" style="margin-top:0">Les plus lus</p>
+      <ol class="plus-lus">
+        <li><a href="crise-1929.html">1929 : comment le crédit a ruiné les spéculateurs</a></li>
+        <li><a href="crise-weimar.html">Weimar : quand ne rien faire était la pire stratégie</a></li>
+        <li><a href="crise-2008.html">2008 : la meilleure séance du CAC 40 en pleine panique</a></li>
+        <li><a href="crise-covid.html">Covid : le krach le plus rapide de l'histoire</a></li>
+        <li><a href="portefeuille-live.html">Votre épargne passerait-elle le crash-test ?</a></li>
+      </ol>
+      <div class="pub pub-carre" data-emplacement="colonne"></div>
+      <p class="titre-section">La citation du jour</p>
+      <blockquote class="citation" id="citation-jour"></blockquote>
+      <p class="titre-section">Le jeu</p>
+      <p><a href="jeu-tonton.html"><b>Battez Tonton</b></a> — Deux années secrètes de Bourse de Paris, un seul bouton. Tonton ne vend jamais. Et vous ?</p>
+    </aside>
+  </div>
+</div>
+
+<footer class="pied">
+  <div class="interieur">
+    <div class="nom-pied">Tonton Bourse</div>
+    <div class="liens">
+        <a href="qui-sommes-nous.html">Qui sommes-nous ?</a>
+        <a href="contact.html">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité et cookies</a>
+        <a href="avertissement.html">Avertissement</a>
+        <a href="plan-du-site.html">Plan du site</a>
+    </div>
+    <p>Site pédagogique sur l'histoire des crises financières. Les jeux et contenus ne constituent pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.</p>
+    <p>© 2026 Tonton Bourse</p>
+  </div>
+</footer>
+<script src="donnees/live.js" onerror="void 0"></script>
+<script src="assets/js/commun.js"></script>
+<script src="assets/js/live.js"></script>
+</body>
+</html>
