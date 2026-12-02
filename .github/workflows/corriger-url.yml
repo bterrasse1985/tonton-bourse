@@ -1,0 +1,53 @@
+name: Prepare site URL correction
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  correct-url:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Replace old site URL in published HTML
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          old = 'https://tontonbourse.fr/'
+          new = 'https://bterrasse1985.github.io/tonton-bourse/'
+          for path in Path('.').glob('*.html'):
+              if path.name == 'index old.html':
+                  continue
+              original = path.read_text(encoding='utf-8')
+              updated = original.replace(old, new)
+              if updated != original:
+                  path.write_text(updated, encoding='utf-8')
+                  print('Updated:', path)
+          for folder in ('assets', 'outils'):
+              base = Path(folder)
+              if base.exists():
+                  for path in base.rglob('*'):
+                      if path.is_file() and path.suffix in ('.js', '.py', '.html'):
+                          try:
+                              if old in path.read_text(encoding='utf-8'):
+                                  print('REVIEW remaining old URL:', path)
+                          except UnicodeDecodeError:
+                              pass
+          PY
+
+      - name: Create pull request for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: copilot/site-url-fix
+          commit-message: "Correct published site URL references"
+          title: "Correct Tonton Bourse site URL"
+          body: |
+            Replaces the old tontonbourse.fr URL in root HTML pages.
+            Does not change scripts, page layout, games, or analytics.
+            Check workflow logs for remaining references in assets and tools before merging.
