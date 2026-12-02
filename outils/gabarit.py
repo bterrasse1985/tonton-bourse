@@ -3,7 +3,7 @@
 # ======== IDENTITÉ DU SITE : changer ici pour renommer tout le site ========
 NOM = "Tonton Bourse"
 DEVISE = "Le quotidien de ceux qui veulent survivre aux krachs"
-URL = "https://tontonbourse.fr/"
+URL = "https://bterrasse1985.github.io/tonton-bourse/"
 # ===========================================================================
 
 MENU = [
