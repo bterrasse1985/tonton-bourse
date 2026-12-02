@@ -14,14 +14,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare consent-based tracking
+      - name: Prepare tracking with consent
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
 
-          marker = '<!-- Tonton Bourse Analytics -->'
+          start_marker = '<!-- Tonton Bourse Analytics -->'
+          end_marker = '<!-- End Tonton Bourse Analytics -->'
           snippet = '''<!-- Tonton Bourse Analytics -->
           <script>
           (function () {
@@ -46,7 +47,7 @@ jobs:
               bar.setAttribute('aria-label', 'Choix des statistiques');
               bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#172033;color:white;padding:16px;z-index:99999;text-align:center;font:15px Arial,sans-serif';
               const p = document.createElement('p');
-              p.textContent = 'Autorisez-vous les statistiques anonymisees de frequentation de Tonton Bourse ?';
+              p.textContent = 'Acceptez-vous les cookies de mesure d\'audience Google Analytics ? Vous pouvez modifier votre choix a tout moment.';
               bar.appendChild(p);
               function button(label, value) {
                 const b = document.createElement('button');
@@ -56,14 +57,29 @@ jobs:
                   localStorage.setItem(key, value);
                   bar.remove();
                   if (value === 'accepted') start();
+                  else location.reload();
                 });
                 bar.appendChild(b);
               }
               button('Accepter', 'accepted');
               button('Refuser', 'refused');
+              const privacy = document.createElement('a');
+              privacy.href = 'confidentialite.html';
+              privacy.textContent = 'Confidentialite';
+              privacy.style.cssText = 'color:white;margin-left:12px;text-decoration:underline';
+              bar.appendChild(privacy);
               document.body.appendChild(bar);
             }
             function init() {
+              const manage = document.createElement('button');
+              manage.type = 'button';
+              manage.textContent = 'Gestion des cookies';
+              manage.style.cssText = 'position:fixed;bottom:8px;right:8px;z-index:99998;background:#172033;color:white;border:1px solid white;border-radius:4px;padding:6px 9px;cursor:pointer;font:12px Arial,sans-serif';
+              manage.addEventListener('click', function () {
+                localStorage.removeItem(key);
+                location.reload();
+              });
+              document.body.appendChild(manage);
               if (localStorage.getItem(key) === 'accepted') start();
               else showBanner();
             }
@@ -77,27 +93,27 @@ jobs:
               r'<!--\s*Google Analytics\s*-->\s*'
               r'<script\b[^>]*src=["\']https://www\.googletagmanager\.com/gtag/js[^"\']*["\'][^>]*>\s*</script>\s*'
               r'<script\b[^>]*>.*?</script>', re.I | re.S)
+          installed = re.compile(re.escape(start_marker) + r'.*?' + re.escape(end_marker), re.S)
           for path in Path('.').glob('*.html'):
-              if path.name.lower() == 'index old.html':
-                  continue
               html = path.read_text(encoding='utf-8')
-              if marker in html:
-                  continue
-              html = old_ga.sub('', html)
-              html, count = re.subn(r'<head\b[^>]*>', lambda m: m.group(0) + '\n' + snippet,
-                                    html, count=1, flags=re.I)
-              if count:
-                  path.write_text(html, encoding='utf-8')
+              if start_marker in html:
+                  html = installed.sub(snippet, html, count=1)
               else:
-                  print('Skipped (no head):', path)
+                  html = old_ga.sub('', html)
+                  html, count = re.subn(r'<head\b[^>]*>', lambda m: m.group(0) + '\n' + snippet,
+                                        html, count=1, flags=re.I)
+                  if not count:
+                      print('Skipped (no head):', path)
+                      continue
+              path.write_text(html, encoding='utf-8')
           PY
 
-      - name: Create review pull request
+      - name: Create or update review pull request
         uses: peter-evans/create-pull-request@v7
         with:
           branch: copilot/analytics-consent
-          commit-message: "Add consent-based analytics to site pages"
+          commit-message: "Add consent-based analytics and cookie settings"
           title: "Review consent-based analytics installation"
           body: |
-            Adds analytics to root HTML pages with accept/refuse controls.
-            Review the privacy notice, existing scripts and page generator before merging.
+            Adds Google Analytics after visitor consent and a cookie-settings button.
+            Review privacy information, page rendering and generated HTML before merging.
