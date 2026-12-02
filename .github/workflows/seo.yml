@@ -1,0 +1,82 @@
+name: Prepare SEO improvements
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update page metadata without changing layouts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, html
+
+          root = 'https://bterrasse1985.github.io/tonton-bourse/'
+          pages = {
+            'index.html': ('Tonton Bourse | Comprendre les crises et jouer en Bourse', 'Explorez les grandes crises financières et testez vos décisions avec les jeux pédagogiques de Tonton Bourse.'),
+            'crise-1929.html': ('Krach de 1929 : causes et conséquences | Tonton Bourse', 'Comprenez le krach boursier de 1929, ses causes et ses conséquences dans l’histoire des crises financières.'),
+            'crise-2008.html': ('Crise financière de 2008 : comprendre | Tonton Bourse', 'Découvrez les mécanismes et les conséquences de la crise financière de 2008 avec Tonton Bourse.'),
+            'crise-bulle-internet.html': ('Bulle Internet : comprendre le krach | Tonton Bourse', 'Retour sur la bulle Internet et son éclatement : contexte, mécanismes et conséquences sur les marchés.'),
+            'crise-chocs-petroliers.html': ('Chocs pétroliers : histoire et impacts | Tonton Bourse', 'Comprenez les chocs pétroliers et leurs conséquences économiques et financières.'),
+            'crise-covid.html': ('Crise du Covid et marchés financiers | Tonton Bourse', 'Découvrez comment la crise du Covid a affecté les marchés financiers et l’économie.'),
+            'crise-weimar.html': ('Hyperinflation de Weimar : histoire | Tonton Bourse', 'Comprenez l’hyperinflation allemande de Weimar et ses conséquences économiques.'),
+            'jeu-tonton.html': ('Jeu de Bourse : Battez Tonton | Tonton Bourse', 'Testez vos décisions dans Battez Tonton, un jeu pédagogique pour découvrir la Bourse et les marchés.'),
+            'portefeuille-live.html': ('Portefeuille boursier en direct | Tonton Bourse', 'Découvrez le portefeuille suivi par Tonton Bourse et explorez son évolution.'),
+            'qui-sommes-nous.html': ('À propos de Tonton Bourse | Notre projet', 'Découvrez le projet Tonton Bourse : rendre l’histoire financière et la Bourse plus accessibles.'),
+            'contact.html': ('Contact | Tonton Bourse', 'Contactez Tonton Bourse pour vos questions et suggestions.'),
+            'plan-du-site.html': ('Plan du site | Tonton Bourse', 'Retrouvez les articles, les jeux et les pages de Tonton Bourse.'),
+            'confidentialite.html': ('Confidentialité et cookies | Tonton Bourse', 'Découvrez comment Tonton Bourse traite les données et gère les cookies de mesure d’audience.'),
+            'mentions-legales.html': ('Mentions légales | Tonton Bourse', 'Consultez les mentions légales de Tonton Bourse.'),
+            'avertissement.html': ('Avertissement financier | Tonton Bourse', 'Informations importantes sur le caractère pédagogique du contenu financier de Tonton Bourse.'),
+          }
+          for filename, (title, description) in pages.items():
+              path = Path(filename)
+              if not path.is_file():
+                  print('Not found, skipped:', filename)
+                  continue
+              text = path.read_text(encoding='utf-8')
+              match = re.search(r'<head\b[^>]*>', text, re.I)
+              if not match:
+                  print('No head, skipped:', filename)
+                  continue
+              head_end = re.search(r'</head\s*>', text, re.I)
+              if not head_end:
+                  print('No closing head, skipped:', filename)
+                  continue
+              before, head, after = text[:match.end()], text[match.end():head_end.start()], text[head_end.start():]
+              escaped_title = html.escape(title, quote=True)
+              escaped_desc = html.escape(description, quote=True)
+              escaped_url = html.escape(root + ('' if filename == 'index.html' else filename), quote=True)
+              # Replace only the first matching title; leave page body and scripts untouched.
+              if re.search(r'<title\b[^>]*>.*?</title\s*>', head, re.I | re.S):
+                  head = re.sub(r'<title\b[^>]*>.*?</title\s*>', lambda _: '<title>' + escaped_title + '</title>', head, count=1, flags=re.I | re.S)
+              else:
+                  head = '\n<title>' + escaped_title + '</title>' + head
+              # Remove pre-existing description/canonical tags to prevent duplicates.
+              head = re.sub(r'<meta\b(?=[^>]*\bname\s*=\s*["\']description["\'])[^>]*>', '', head, flags=re.I)
+              head = re.sub(r'<link\b(?=[^>]*\brel\s*=\s*["\']canonical["\'])[^>]*>', '', head, flags=re.I)
+              head += '\n<meta name="description" content="' + escaped_desc + '">'
+              head += '\n<link rel="canonical" href="' + escaped_url + '">\n'
+              result = before + head + after
+              if result != text:
+                  path.write_text(result, encoding='utf-8')
+                  print('Updated:', filename)
+          PY
+      - name: Create review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: copilot/seo-metadata
+          commit-message: "Improve SEO titles descriptions and canonical URLs"
+          title: "SEO metadata for Tonton Bourse pages"
+          body: |
+            Updates title, meta description and canonical URL only.
+            Review each page title for factual accuracy and confirm the site's intended public URL.
+            No changes to page body, styles, games, analytics or Python generators.
