@@ -120,7 +120,7 @@ jobs:
       - name: Create or update review pull request
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: copilot/analytics-consent
+          branch: copilot/analytics-fix
           commit-message: "Add consent-based analytics and cookie settings"
           title: "Review consent-based analytics installation"
           body: |
